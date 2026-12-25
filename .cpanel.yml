@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/lest3797/public_html/
+    - /bin/cp index.html style.css script.js robots.txt sitemap.xml favicon.ico favicon.png apple-touch-icon.png $DEPLOYPATH
+    - /bin/cp -R images fonts matematika-igcse-a-level $DEPLOYPATH
