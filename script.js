@@ -60,7 +60,7 @@ const message = () => {
   const cara = (online ? 'secara online' : 'tatap muka') + (area.value ? ` ${online ? 'dari' : 'di'} ${area.value}` : '');
   const kur = form.querySelector('#kur').value;
   const program = kur === 'Persiapan TKA' ? 'persiapan TKA' : `kurikulum ${kur}`;
-  return `Halo Pak Rudi, saya ingin tanya les privat${list ? ` ${list}` : ''} untuk siswa ${val('j')}, ${program}, ${cara}.`;
+  return `Halo Mr Rudi, saya ingin tanya les privat${list ? ` ${list}` : ''} untuk siswa ${val('j')}, ${program}, ${cara}.`;
 };
 const show = () => { form.querySelector('.msg').textContent = message(); };
 form.addEventListener('change', show);
