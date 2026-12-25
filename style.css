@@ -124,6 +124,7 @@ h1 span { display: block; margin-top: .45em; font-size: .5em; line-height: 1.2; 
 .books li { display: grid; grid-template-columns: 3fr 5fr 5fr; gap: 4px 40px; align-items: baseline; padding: 24px 0; border-top: 1px solid #cfd2d5; }
 .books h3 { font-size: 22px; line-height: 1.25; letter-spacing: -.015em; }
 .books__lvl { color: var(--soft); }
+.books__more { padding-top: 24px; border-top: 1px solid #cfd2d5; }
 
 /* tanya jawab */
 #tanya-jawab h2 { max-width: none; }
