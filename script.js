@@ -13,31 +13,6 @@ addEventListener('keydown', e => {
 });
 matchMedia('(min-width: 861px)').addEventListener('change', () => setMenu(false));
 
-// Papan tulis: pilih pelajaran, lalu buka langkahnya satu per satu
-const subjects = [...document.querySelectorAll('.subject')];
-subjects.forEach(subject => {
-  const steps = [...subject.querySelectorAll('.steps li')];
-  const marks = [...subject.querySelectorAll('[data-s]')];
-  const next = document.createElement('button');
-  next.type = 'button';
-  next.className = 'btn board__next';
-  let shown = 1;
-  const draw = () => {
-    steps.forEach((li, i) => li.classList.toggle('off', i >= shown));
-    marks.forEach(g => g.classList.toggle('off', +g.dataset.s > shown));
-    next.textContent = shown < steps.length ? 'Langkah berikutnya' : 'Ulangi dari awal';
-  };
-  next.addEventListener('click', () => { shown = shown < steps.length ? shown + 1 : 1; draw(); });
-  subject.querySelector('.steps').setAttribute('aria-live', 'polite');
-  subject.querySelector('.board').append(next);
-  draw();
-
-  subject.querySelector('.info button').addEventListener('click', () => subjects.forEach(s => {
-    s.classList.toggle('is-on', s === subject);
-    s.querySelector('.info button').setAttribute('aria-expanded', s === subject);
-  }));
-});
-
 // Video diputar di halaman. Kalau pemutar YouTube tidak bisa jalan, tautannya membuka YouTube.
 const player = document.querySelector('.player');
 if (player) {
