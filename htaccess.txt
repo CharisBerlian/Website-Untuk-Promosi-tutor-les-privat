@@ -1,0 +1,23 @@
+# OPSIONAL. Cara pakai: ganti nama file ini menjadi .htaccess lalu taruh sejajar dengan index.html.
+# Kalau di hosting sudah ada .htaccess, JANGAN ditimpa: salin isinya ke bagian paling atas file itu.
+# Kalau situs jadi error setelahnya, hapus lagi bagian ini.
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# www.lesprivatserpong.com -> lesprivatserpong.com
+RewriteCond %{HTTP_HOST} ^www\.lesprivatserpong\.com$ [NC]
+RewriteRule ^(.*)$ https://lesprivatserpong.com/$1 [R=301,L]
+# /index.html -> /
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://lesprivatserpong.com/ [R=301,L]
+</IfModule>
+
+# Kompresi dan cache supaya halaman lebih cepat dimuat
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/xml
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
