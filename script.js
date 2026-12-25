@@ -57,8 +57,7 @@ const message = () => {
   const mapel = [...form.querySelectorAll('[name=m]:checked')].map(i => i.value);
   const list = mapel.length > 1 ? `${mapel.slice(0, -1).join(', ')} dan ${mapel.at(-1)}` : mapel[0] || '';
   const online = val('c') === 'online';
-  area.disabled = online;
-  const cara = online ? 'secara online' : `tatap muka${area.value ? ` di ${area.value}` : ''}`;
+  const cara = (online ? 'secara online' : 'tatap muka') + (area.value ? ` ${online ? 'dari' : 'di'} ${area.value}` : '');
   const kur = form.querySelector('#kur').value;
   const program = kur === 'Persiapan TKA' ? 'persiapan TKA' : `kurikulum ${kur}`;
   return `Halo Pak Rudi, saya ingin tanya les privat${list ? ` ${list}` : ''} untuk siswa ${val('j')}, ${program}, ${cara}.`;
